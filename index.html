@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top 100 Stacys</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0d0d0d;
+  color: white;
+}
+
+header {
+  text-align: center;
+  padding: 25px;
+  font-size: 2.5em;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 10px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  background: #1a1a1a;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 12px;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.02);
+  background: #222;
+}
+
+.rank {
+  font-size: 1.4em;
+  width: 50px;
+  text-align: center;
+}
+
+img {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+  margin-right: 15px;
+}
+
+.info {
+  flex: 1;
+}
+
+.name {
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.votes {
+  font-size: 0.9em;
+  color: #aaa;
+}
+
+button {
+  background: #ff2e63;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff0040;
+}
+</style>
+</head>
+
+<body>
+
+<header>🔥 Top 100 Stacys 🔥</header>
+
+<div class="container" id="leaderboard"></div>
+
+<script>
+let stacys = [
+  {name: "Margot Robbie", votes: 980},
+  {name: "Zendaya", votes: 970},
+  {name: "Bella Hadid", votes: 960},
+  {name: "Ariana Grande", votes: 950},
+  {name: "Taylor Swift", votes: 940},
+  {name: "Scarlett Johansson", votes: 930},
+  {name: "Angelina Jolie", votes: 920},
+  {name: "Emma Watson", votes: 910},
+  {name: "Deepika Padukone", votes: 900},
+  {name: "Kim Kardashian", votes: 890},
+  {name: "Jodie Comer", votes: 880},
+  {name: "Anya Taylor-Joy", votes: 870},
+  {name: "Sydney Sweeney", votes: 860},
+  {name: "Megan Fox", votes: 850},
+  {name: "Adriana Lima", votes: 840},
+  {name: "Gisele Bündchen", votes: 830},
+  {name: "Irina Shayk", votes: 820},
+  {name: "Emily Ratajkowski", votes: 810},
+  {name: "Kendall Jenner", votes: 800},
+  {name: "Hailey Bieber", votes: 790},
+  {name: "Lana Del Rey", votes: 780},
+  {name: "Dua Lipa", votes: 770},
+  {name: "Madison Beer", votes: 760},
+  {name: "Selena Gomez", votes: 750},
+  {name: "Rihanna", votes: 740},
+  {name: "Beyoncé", votes: 730},
+  {name: "Gal Gadot", votes: 720},
+  {name: "Ana de Armas", votes: 710},
+  {name: "Jessica Alba", votes: 700},
+  {name: "Monica Bellucci", votes: 690},
+  {name: "Natalie Portman", votes: 680},
+  {name: "Anne Hathaway", votes: 670},
+  {name: "Lily Collins", votes: 660},
+  {name: "Nina Dobrev", votes: 650},
+  {name: "Alexandra Daddario", votes: 640},
+  {name: "Barbara Palvin", votes: 630},
+  {name: "Taylor Hill", votes: 620},
+  {name: "Candice Swanepoel", votes: 610},
+  {name: "Romee Strijd", votes: 600},
+  {name: "Josephine Skriver", votes: 590},
+  {name: "Kaia Gerber", votes: 580},
+  {name: "Bella Thorne", votes: 570},
+  {name: "Olivia Rodrigo", votes: 560},
+  {name: "Billie Eilish", votes: 550},
+  {name: "Sabrina Carpenter", votes: 540},
+  {name: "Charli D’Amelio", votes: 530},
+  {name: "Addison Rae", votes: 520},
+  {name: "Sommer Ray", votes: 510},
+  {name: "Corinna Kopf", votes: 500},
+  {name: "Pokimane", votes: 490},
+  {name: "Ice Spice", votes: 470},
+  {name: "Doja Cat", votes: 460},
+  {name: "Shakira", votes: 440},
+  {name: "Jennifer Lopez", votes: 430},
+  {name: "Kylie Jenner", votes: 420},
+  {name: "Blake Lively", votes: 400},
+  {name: "Camila Cabello", votes: 370},
+  {name: "Victoria Justice", votes: 360},
+  {name: "Lucy Hale", votes: 350},
+  {name: "Tate McRae", votes: 310},
+  {name: "Madelyn Cline", votes: 300},
+  {name: "Florence Pugh", votes: 270},
+  {name: "Emma Stone", votes: 260},
+  {name: "Mila Kunis", votes: 250},
+  {name: "Charlize Theron", votes: 230},
+  {name: "Penélope Cruz", votes: 220},
+  {name: "Salma Hayek", votes: 210},
+  {name: "Dakota Johnson", votes: 190},
+  {name: "Kristen Stewart", votes: 180},
+  {name: "Elle Fanning", votes: 170},
+  {name: "Saoirse Ronan", votes: 160},
+  {name: "Vanessa Hudgens", votes: 130},
+  {name: "Hailee Steinfeld", votes: 120}
+];
+
+// assign images
+stacys = stacys.map((s, i) => ({
+  ...s,
+  img: "https://i.pravatar.cc/150?img=" + (i+1)
+}));
+
+function render() {
+  const board = document.getElementById("leaderboard");
+  board.innerHTML = "";
+
+  stacys.sort((a, b) => b.votes - a.votes);
+
+  stacys.forEach((s, i) => {
+    const div = document.createElement("div");
+    div.className = "card";
+
+    div.innerHTML = `
+      <div class="rank">#${i+1}</div>
+      <img src="${s.img}">
+      <div class="info">
+        <div class="name">${s.name}</div>
+        <div class="votes">${s.votes} votes</div>
+      </div>
+      <button onclick="vote(${i})">Vote</button>
+    `;
+
+    board.appendChild(div);
+  });
+}
+
+function vote(i) {
+  stacys[i].votes++;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
